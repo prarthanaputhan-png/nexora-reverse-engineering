@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora — Curated Tech Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body class="home-body">
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar" role="region" aria-label="Announcement">
+    <div class="announcement-content">
+      <span class="announcement-dot" aria-hidden="true"></span>
+      <span>Welcome to NEXORA — UI Reverse Engineering Challenge. Good luck!</span>
+    </div>
+    <button
+      type="button"
+      class="announcement-dismiss"
+      id="dismissAnnouncement"
+      aria-label="Dismiss announcement"
+    >
+      &times;
+    </button>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="home.html" class="brand" aria-label="Nexora home">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span class="brand-name">nexora</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <div class="nav-dropdown-wrap">
+            <button type="button" class="nav-link nav-link--dropdown nav-btn is-active" id="shopDropdownBtn" aria-expanded="false">
+              <span>Shop</span>
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path
+                  d="M3 4.5L6 7.5L9 4.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div class="shop-dropdown" id="shopDropdown" hidden>
+              <a href="#catalog" data-cat="Smartphones">Smartphones</a>
+              <a href="#catalog" data-cat="Laptops">Laptops</a>
+              <a href="#catalog" data-cat="Audio">Audio</a>
+              <a href="#catalog" data-cat="Smartwatches">Smartwatches</a>
+              <a href="#catalog" data-cat="Tablets">Tablets</a>
+              <a href="#catalog" data-cat="Accessories">Accessories</a>
+            </div>
+          </div>
+          <a href="#new-in" class="nav-link">New in</a>
+          <a href="index.html" class="nav-link">PC Builder</a>
+          <a href="#offers" class="nav-link">Offers</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <div class="search-wrap">
+          <svg
+            class="search-icon"
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="7.2" cy="7.2" r="5" stroke="currentColor" stroke-width="1.5" />
+            <path
+              d="M11 11L14 14"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <input
+            type="search"
+            id="homeSearchInput"
+            class="search-input"
+            placeholder="Search devices, brands..."
+            aria-label="Search devices, brands"
+            autocomplete="off"
+          />
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+
+        <button type="button" class="icon-btn" id="wishlistBtn" aria-label="Wishlist">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M10 17.2s-6.5-4.1-6.5-9A3.7 3.7 0 0 1 10 5.7a3.7 3.7 0 0 1 6.5 2.5c0 4.9-6.5 9-6.5 9Z"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="bagBtn" aria-label="Shopping bag">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M5 7h10l1 10H4L5 7Z"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="bag-badge" id="homeBagBadge" hidden>0</span>
+        </button>
+
+        <button type="button" class="signin-btn" id="signInBtn">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Dark Hero Carousel -->
+    <section class="hero-section" aria-label="Featured devices carousel">
+      <div class="section-inner hero-inner">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="hero-dot" id="heroDot"></span>
+            <span id="heroEyebrow">SMARTPHONES</span>
+          </div>
+          <h1 class="hero-title" id="heroTitle">
+            Pocket-sized <span class="hero-accent">flagships</span>
+          </h1>
+          <p class="hero-desc" id="heroDesc">
+            Factory-sealed flagship phones with verified serials, 2-year Nexora coverage, and next-day dispatch.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" class="hero-cta" id="heroCta">
+              <span id="heroCtaText">Shop smartphones</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <div class="hero-controls">
+              <button type="button" class="hero-arrow" id="heroPrev" aria-label="Previous slide">&larr;</button>
+              <button type="button" class="hero-arrow" id="heroNext" aria-label="Next slide">&rarr;</button>
+            </div>
+          </div>
+          <div class="hero-dots" id="heroDots" role="tablist" aria-label="Carousel slides"></div>
+        </div>
+
+        <div class="hero-visual-wrap">
+          <div class="hero-card" id="heroCard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Light Trust Strip & Editorial Statement -->
+    <section class="trust-section">
+      <div class="section-inner">
+        <div class="trust-bar">
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">⚡</span>
+            <div>
+              <strong>1-day express</strong>
+              <span>Same-day dispatch before 6 PM</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">✓</span>
+            <div>
+              <strong>Direct from brand</strong>
+              <span>Serial-checked &amp; factory sealed</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">◈</span>
+            <div>
+              <strong>2-year warranty</strong>
+              <span>Full Nexora hardware coverage</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">↺</span>
+            <div>
+              <strong>30-day returns</strong>
+              <span>No-questions pickup &amp; refund</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="manifesto-block">
+          <p class="manifesto-text">
+            We carry fewer devices than a marketplace — on purpose.
+            <span class="manifesto-muted">
+              Every one is sourced from the brand, checked against its serial, and shipped boxed with the full warranty. Less scrolling, more certainty.
+            </span>
+          </p>
+
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-num">21</div>
+              <div class="stat-label">Curated flagship devices</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">5</div>
+              <div class="stat-label">Core hardware aisles</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">23h</div>
+              <div class="stat-label">Median metro delivery</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">6-day</div>
+              <div class="stat-label">Price-drop guarantee</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Dark Bento Grid ("Six aisles. Nothing filler.") -->
+    <section class="aisles-section">
+      <div class="section-inner">
+        <div class="dark-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span>CURATED CATALOG</span>
+        </div>
+        <h2 class="section-title section-title--dark">Six aisles. Nothing filler.</h2>
+
+        <div class="bento-grid" id="bentoGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Light New In / Filterable Catalog -->
+    <section class="catalog-section" id="new-in">
+      <div class="section-inner" id="catalog">
+        <div class="catalog-header">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              <span class="eyebrow-text">NEW IN</span>
+            </div>
+            <h2 class="section-title">Freshly stocked</h2>
+          </div>
+
+          <div class="category-pills" id="categoryPills" role="tablist" aria-label="Filter catalog"></div>
+        </div>
+
+        <div class="store-grid" id="storeGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. Dark Showcase ("Built to be kept.") -->
+    <section class="showcase-section">
+      <div class="section-inner">
+        <div class="showcase-head">
+          <div>
+            <div class="dark-eyebrow">
+              <span class="eyebrow-line"></span>
+              <span>FLAGSHIP LINEUP</span>
+            </div>
+            <h2 class="section-title section-title--dark">
+              Built to be <span class="hero-accent">kept.</span>
+            </h2>
+          </div>
+          <div class="showcase-arrows">
+            <button type="button" class="hero-arrow" id="showcasePrev" aria-label="Scroll left">&larr;</button>
+            <button type="button" class="hero-arrow" id="showcaseNext" aria-label="Scroll right">&rarr;</button>
+          </div>
+        </div>
+
+        <div class="showcase-track" id="showcaseTrack"></div>
+      </div>
+    </section>
+
+    <!-- 6. Light Offers Banner + 4-Step Process -->
+    <section class="offers-section" id="offers">
+      <div class="section-inner">
+        <div class="promo-banner">
+          <div class="promo-left">
+            <div class="promo-tag">LIMITED WINDOW</div>
+            <h2 class="promo-title">
+              10% off <span class="hero-accent">Your first build</span>
+            </h2>
+            <p class="promo-sub">
+              Configure all 8 slots in the Nexora PC Builder and unlock instant assembly &amp; calibration savings.
+            </p>
+            <a href="index.html" class="hero-cta">
+              <span>Open PC Builder</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <div class="countdown-box" aria-label="Offer countdown">
+            <div class="cd-cell">
+              <span class="cd-val" id="cdDays">37</span>
+              <span class="cd-lbl">DAYS</span>
+            </div>
+            <span class="cd-sep">:</span>
+            <div class="cd-cell">
+              <span class="cd-val" id="cdHours">05</span>
+              <span class="cd-lbl">HRS</span>
+            </div>
+            <span class="cd-sep">:</span>
+            <div class="cd-cell">
+              <span class="cd-val" id="cdMins">02</span>
+              <span class="cd-lbl">MIN</span>
+            </div>
+            <span class="cd-sep">:</span>
+            <div class="cd-cell">
+              <span class="cd-val" id="cdSecs">58</span>
+              <span class="cd-lbl">SEC</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="steps-row">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Source direct</h3>
+            <p>Every SKU comes straight from authorised brand distribution.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Verify serial</h3>
+            <p>Each unit is logged against manufacturer warranty records.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Ship sealed</h3>
+            <p>Shock-isolated packaging with tracked 1-day courier.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">04</span>
+            <h3>2-year support</h3>
+            <p>Direct swap or repair desk without third-party runaround.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Light Customer Quote Carousel -->
+    <section class="quote-section">
+      <div class="section-inner quote-inner">
+        <blockquote class="quote-text" id="quoteText"></blockquote>
+        <div class="quote-meta">
+          <span class="quote-author" id="quoteAuthor"></span>
+          <div class="quote-controls">
+            <button type="button" class="quote-btn" id="quotePrev" aria-label="Previous review">&larr;</button>
+            <button type="button" class="quote-btn" id="quoteNext" aria-label="Next review">&rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Dark Newsletter & Giant Footer -->
+    <footer class="site-footer">
+      <div class="section-inner">
+        <div class="newsletter-row">
+          <div>
+            <h2 class="newsletter-title">One email a week.</h2>
+            <p class="newsletter-sub">New stock drops, price locks, and zero spam.</p>
+          </div>
+          <form class="newsletter-form" id="newsletterForm">
+            <input
+              type="email"
+              id="newsletterEmail"
+              class="newsletter-input"
+              placeholder="you@domain.com"
+              required
+              aria-label="Email address"
+            />
+            <button type="submit" class="newsletter-btn" id="newsletterBtn">Subscribe</button>
+          </form>
+        </div>
+
+        <div class="footer-links-grid">
+          <div class="footer-col">
+            <h4>AISLES</h4>
+            <a href="#catalog" data-cat="Smartphones">Smartphones</a>
+            <a href="#catalog" data-cat="Laptops">Laptops</a>
+            <a href="#catalog" data-cat="Audio">Audio</a>
+            <a href="#catalog" data-cat="Smartwatches">Smartwatches</a>
+          </div>
+          <div class="footer-col">
+            <h4>CUSTOM PC</h4>
+            <a href="index.html">PC Builder</a>
+            <a href="#offers">Build offers</a>
+            <a href="#new-in">New arrivals</a>
+          </div>
+          <div class="footer-col">
+            <h4>SUPPORT</h4>
+            <a href="#offers">Warranty check</a>
+            <a href="#offers">1-day dispatch</a>
+            <a href="#offers">30-day returns</a>
+          </div>
+        </div>
+
+        <div class="footer-wordmark" aria-hidden="true">nexora</div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="home.js"></script>
+</body>
+</html>

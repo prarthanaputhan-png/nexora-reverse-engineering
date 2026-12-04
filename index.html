@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora — Build your PC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar" role="region" aria-label="Announcement">
+    <div class="announcement-content">
+      <span class="announcement-dot" aria-hidden="true"></span>
+      <span>Welcome to NEXORA — UI Reverse Engineering Challenge. Good luck!</span>
+    </div>
+    <button
+      type="button"
+      class="announcement-dismiss"
+      id="dismissAnnouncement"
+      aria-label="Dismiss announcement"
+    >
+      &times;
+    </button>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="home.html" class="brand" aria-label="Nexora home">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span class="brand-name">nexora</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="home.html#catalog" class="nav-link nav-link--dropdown">
+            <span>Shop</span>
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path
+                d="M3 4.5L6 7.5L9 4.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+          <a href="home.html#new-in" class="nav-link">New in</a>
+          <a href="index.html" class="nav-link is-active" aria-current="page">PC Builder</a>
+          <a href="home.html#offers" class="nav-link">Offers</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <div class="search-wrap">
+          <svg
+            class="search-icon"
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="7.2" cy="7.2" r="5" stroke="currentColor" stroke-width="1.5" />
+            <path
+              d="M11 11L14 14"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search devices, brands..."
+            aria-label="Search devices, brands"
+            autocomplete="off"
+          />
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+
+        <button type="button" class="icon-btn" id="wishlistBtn" aria-label="Wishlist">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M10 17.2s-6.5-4.1-6.5-9A3.7 3.7 0 0 1 10 5.7a3.7 3.7 0 0 1 6.5 2.5c0 4.9-6.5 9-6.5 9Z"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="bagBtn" aria-label="Shopping bag">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M5 7h10l1 10H4L5 7Z"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="bag-badge" id="bagBadge" hidden>0</span>
+        </button>
+
+        <button type="button" class="signin-btn" id="signInBtn">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Builder Page -->
+  <main class="page-main" id="top">
+    <div class="eyebrow">
+      <span class="eyebrow-line" aria-hidden="true"></span>
+      <span class="eyebrow-text">CUSTOM PC</span>
+    </div>
+    <h1 class="page-title">Build your PC</h1>
+
+    <section class="builder-layout" aria-label="PC Builder">
+      <!-- Left Sidebar: 8 Category Slots -->
+      <aside class="category-sidebar" id="categorySidebar" aria-label="Component categories"></aside>
+
+      <!-- Center: Component Cards Grid -->
+      <div class="parts-grid-wrap">
+        <div class="parts-grid" id="partsGrid" role="list"></div>
+      </div>
+
+      <!-- Right: Preview & Summary Panel -->
+      <aside class="summary-panel" aria-label="Build preview and summary">
+        <div class="preview-stage" id="previewStage">
+          <div class="stage-controls" aria-label="Preview zoom controls">
+            <button
+              type="button"
+              class="stage-btn"
+              id="zoomInBtn"
+              aria-label="Zoom in"
+              title="Zoom in"
+            >
+              +
+            </button>
+            <button
+              type="button"
+              class="stage-btn"
+              id="zoomOutBtn"
+              aria-label="Zoom out"
+              title="Zoom out"
+            >
+              &minus;
+            </button>
+            <button
+              type="button"
+              class="stage-btn"
+              id="resetViewBtn"
+              aria-label="Reset zoom and open-up slider"
+              title="Reset view"
+            >
+              &#8634;
+            </button>
+          </div>
+          <div class="preview-canvas" id="previewCanvas" aria-live="polite"></div>
+        </div>
+
+        <div class="summary-body">
+          <div class="open-up-row">
+            <label for="openUpSlider" class="open-up-label">Open up</label>
+            <input
+              type="range"
+              id="openUpSlider"
+              class="open-up-slider"
+              min="0"
+              max="100"
+              value="0"
+              aria-label="Open up PC case layers"
+            />
+          </div>
+
+          <div class="summary-divider" role="separator"></div>
+
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span class="summary-key">
+                <svg
+                  class="power-bolt"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M9 1.5L3.5 9H8L7 14.5L12.5 7H8L9 1.5Z"
+                    fill="currentColor"
+                    stroke="currentColor"
+                    stroke-width="0.6"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>Power use</span>
+              </span>
+              <span class="summary-val" id="powerUseVal">0 W</span>
+            </div>
+
+            <div class="summary-row">
+              <span class="summary-key">Parts</span>
+              <span class="summary-val" id="partsPriceVal">&#8377;0</span>
+            </div>
+
+            <div class="summary-row summary-row--total">
+              <span class="summary-total-key">Price</span>
+              <span class="summary-total-val" id="totalPriceVal">&#8377;0</span>
+            </div>
+          </div>
+
+          <div class="summary-footer" id="summaryFooter">
+            <p class="footer-hint">Choose a part for every slot</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
